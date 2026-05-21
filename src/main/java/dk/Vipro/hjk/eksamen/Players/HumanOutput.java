@@ -1,0 +1,39 @@
+package dk.Vipro.hjk.eksamen.Players;
+
+import dk.Vipro.hjk.eksamen.Interfaces.Output;
+import dk.Vipro.hjk.eksamen.Startup.Config;
+
+
+public class HumanOutput implements Output {
+    String status ="HumanOutput is ready";
+    private Config config;
+    public HumanOutput(Config config) {
+        this.config = config;
+    }
+
+    @Override
+    public String getStatus() {
+        return this.status;
+    }
+
+    @Override
+    public void send(String message) {
+        System.out.println(message);
+        if (config.sb().length() != 0) {
+            config.sb().delete(0, config.sb().length());
+        }
+    }
+    @Override
+    public void send() {
+        send(config.sb().toString());
+        //sb.delete(0,sb.length());
+
+    }
+
+    @Override
+    public void setConfig(Config c) {
+        this.config = c;
+
+    }
+
+}

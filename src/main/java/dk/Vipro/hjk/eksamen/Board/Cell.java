@@ -42,9 +42,14 @@ public class Cell implements Cells {
         this.config = c;
     }
 
+//Unicode for A = 65
+//Unicide for 1 = 49
+
     @Override
     public String getLocation() {
-        String loc = new String(this.r+""+this.c);
+        int temp =  this.c+65-1;
+        char col = (char) temp; //converts array position to character
+        String loc = new String(col+""+this.r);
         return loc;
     }
 

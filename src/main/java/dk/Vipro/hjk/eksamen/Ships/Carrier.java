@@ -15,10 +15,12 @@ public class Carrier extends SuperShip  {
     {
         super(config);
         setType("Carrier");
+        setSize(this.getType());
+        System.out.println(getType()+" "+getSize());
     }
 
-    private ArrayList<Cells> position;
-    private int damage = 0;
+//    private ArrayList<Cells> position;
+//    private int damage = 0;
 
 
 

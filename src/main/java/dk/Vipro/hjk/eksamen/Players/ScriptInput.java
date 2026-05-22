@@ -31,11 +31,15 @@ public class ScriptInput implements Input {
         if (counter < script.size()) {
             String str = script.get(counter).toString();
             counter++;
+            config.sb().append(str);
+            config.MO().send();
             return str;
         }
         else {
             config.MI = new HumanInput(this.config);
-            return "list done";
+
+            config.MO().send("list done");
+            return "";
         }
 
     }

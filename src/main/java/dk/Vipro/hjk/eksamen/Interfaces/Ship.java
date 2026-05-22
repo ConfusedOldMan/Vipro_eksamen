@@ -8,6 +8,8 @@ public interface Ship {
     ArrayList<Cells> getPos();
     String getType();
     void setType(String type);
+    void setSize(String type);
+    int getSize();
     void setPos(Player player, String Startcell, boolean horizontal);
 }
 /*

@@ -13,7 +13,7 @@ public class Battleship extends SuperShip {
     {
         super(config);
         setType("Battleship");
-        setSize(this.getType());
+        setSize(getType());
         System.out.println(getType()+" "+getSize());
     }
 //    private ArrayList<Cells> position;

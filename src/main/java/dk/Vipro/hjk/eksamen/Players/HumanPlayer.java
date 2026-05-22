@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public class HumanPlayer implements Player {
     private Config config;
-    public Grids ownGrid;
+    private Grids ownGrid;
     ArrayList<Ship> myships = new ArrayList<>();
     Input hin;
     Output hout;

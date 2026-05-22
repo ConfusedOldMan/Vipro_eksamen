@@ -30,7 +30,7 @@ public class ComPlaceShip extends Node implements Command {
 
         if (ship != null && player != null) {
             player.getOwnGrid().drawOwnGrid(player);
-            ship.setPos(player, config.MI().getInput("StartCell"), horizontal);
+            ship.setPos(player, config.MI().getInput("StartCell"), !horizontal);
         }
 
 

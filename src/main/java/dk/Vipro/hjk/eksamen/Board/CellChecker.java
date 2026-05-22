@@ -18,6 +18,14 @@ public class CellChecker implements CellCheck {
     }
 
     @Override
+    public boolean isCellPlaceable(Grid grid, String cell) {
+        boolean result = false;
+        result = isCellOnGrid(grid, cell);
+
+        return false;
+    }
+
+    @Override
     public boolean isCellOnGrid(Grid grid, String cell) {
         boolean result = false;
         Cell cellsOnGrid[][] = grid.getCellsonGrid();
@@ -61,6 +69,8 @@ public class CellChecker implements CellCheck {
         return result;
     }
 
+
+
     @Override
     public boolean isCellAlreadyShot(Grid grid, String cell) {
         boolean result = false;
@@ -88,14 +98,12 @@ public class CellChecker implements CellCheck {
     }
 
     private void CellConversion(String cell) {
-        this.row = cell.toUpperCase().charAt(0)-64;
-        this.col = cell.charAt(1)-48;
+        this.col = cell.toUpperCase().charAt(0)-64;
+        this.row = cell.charAt(1)-48;
         if (cell.length()>2) {
-            this.col = this.col+9+cell.charAt(2)-48;}
+            this.row = this.row+9+cell.charAt(2)-48;}
         //IO.println("From 'CellConversion'"+this.row+" "+this.col);
         return;
-
-
     }
 
 }

@@ -40,7 +40,11 @@ public class Main {
         script.setInput("ps");
         script.setInput("1");
         script.setInput("submarine");
-        script.setInput("a1");
+        script.setInput("c7");
+        script.setInput("ps");
+        script.setInput("1");
+        script.setInput("battleship");
+        script.setInput("c4");
 
 //TODO Move standard methods to node abstract class,
 // handle regex input for collumns higher than 9

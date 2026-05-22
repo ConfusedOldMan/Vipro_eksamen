@@ -18,7 +18,7 @@ public class Submarine extends SuperShip  {
     Submarine(Config config) {
         super(config);
         setType("Submarine");
-        setSize(this.getType());
+        setSize(getType());
         System.out.println(getType()+" "+getSize());
     }
 }

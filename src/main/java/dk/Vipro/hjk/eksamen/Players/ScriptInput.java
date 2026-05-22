@@ -38,7 +38,7 @@ public class ScriptInput implements Input {
         else {
             config.MI = new HumanInput(this.config);
 
-            config.MO().send("list done");
+            //config.MO().send("list done");
             return "";
         }
 

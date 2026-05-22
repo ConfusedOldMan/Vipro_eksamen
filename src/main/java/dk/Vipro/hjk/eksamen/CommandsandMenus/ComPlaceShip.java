@@ -22,20 +22,17 @@ public class ComPlaceShip extends Node implements Command {
         config.game.listPlayers();
         Player player = config.game.getPlayer(config.MI().getInteger("Which Player wants to place ship?\n(Input player number)"));
 
-        ListUnplacedShips(player);
         ArrayList <Ship> unplaced = player.getMyUnplacedShips();
-        Ship ship = getShip(unplaced);
-
-        boolean horizontal = true;
-
-        if (ship != null && player != null) {
-            player.getOwnGrid().drawOwnGrid(player);
-            ship.setPos(player, config.MI().getInput("StartCell"), !horizontal);
+        if (!unplaced.isEmpty()) {
+            ListUnplacedShips(unplaced);
+            Ship ship = getShip(unplaced);
+            boolean horizontal = false;
+            if (ship != null && player != null) {
+                player.getOwnGrid().drawOwnGrid(player);
+                ship.setPos(player, config.MI().getInput("StartCell"), horizontal);
+            }
         }
-
-
-
-
+        else config.MO().send("All ships have been placed for player " + player.getName());
     }
 
     @Override
@@ -48,8 +45,8 @@ public class ComPlaceShip extends Node implements Command {
         return this.shortut;
     }
 //
-    private void ListUnplacedShips(Player player) {
-        ArrayList<Ship> unplaced = player.getMyUnplacedShips();
+    private void ListUnplacedShips(ArrayList <Ship> unplaced) {
+
         config.sb().append("List of unplaced ships:\n");
         for (int i = 0; i < unplaced.size(); i++){
             //System.out.println("ComPlaceShip.ListUnplacedShips");
@@ -79,8 +76,4 @@ public class ComPlaceShip extends Node implements Command {
         }
         return ship;
     }
-
-
-
-
 }

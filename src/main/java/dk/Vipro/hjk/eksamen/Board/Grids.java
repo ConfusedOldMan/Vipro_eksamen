@@ -68,7 +68,6 @@ public class Grids implements Grid {
             } else {
                 this.size = 1 + size;
                 config.sb().append("Grid size is "+this.size);
-                //IO.println("size " + size + "\nthis size " + this.size);
             }
                 gridArray = new Cell[this.size][this.size];
 
@@ -80,7 +79,8 @@ public class Grids implements Grid {
     //Tjek array size, if borders are to be displayed and ignored
     @Override
     public Grids createGrid() {
-        setGridSize(Integer.valueOf(config.MI().getInput("Grid size?")));
+        //setGridSize(Integer.valueOf(config.MI().getInput("Grid size?")));
+        setGridSize(config.getGridsize());
         if (this.size <1) {
             config.sb().append("Size is 0, Grid not created");
             config.MO().send();

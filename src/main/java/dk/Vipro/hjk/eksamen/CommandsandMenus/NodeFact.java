@@ -15,7 +15,6 @@ public class NodeFact implements NodeFactory {
     @Override
     public Menu createMenu(String name) {
         Menu menu = new Menu(name, this.config);
-        //sb.append("Menu created: "+menu.getName()+"\n");
         return menu;
     }
 //Create command instance based on input, except change menu, which uses overloaded method below

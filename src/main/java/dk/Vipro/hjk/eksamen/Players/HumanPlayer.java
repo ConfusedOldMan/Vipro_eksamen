@@ -80,7 +80,8 @@ public class HumanPlayer implements Player {
     public ArrayList<Ship> getMyUnplacedShips() {
         ArrayList<Ship> unplacedShips = new ArrayList<>();
         for (int i = 0; i < myships.size(); i++) {
-            if (myships.get(i).getPos() == null)
+            Ship temp = myships.get(i);
+            if (myships.get(i).getPos().isEmpty())
                 unplacedShips.add(myships.get(i));
         }
         return unplacedShips;

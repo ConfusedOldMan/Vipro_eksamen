@@ -13,7 +13,8 @@ public class ComRotateShip extends Node implements Command {
     }
 
     @Override
-    public void execute() {}
+    public void execute() {
+    }
 
     @Override
     public String getName() {

@@ -25,9 +25,10 @@ public class Config {
     private Menu sm;
     private Menu current;
     public Game game;
-    public CellChecker cellchecker;
+    public CellChecker cc;
+    private final int gridsize;
 
-
+//Sets up "global methods" that can be called from every other class, since config is passed into every constructor
     public Config() {
         MI = new HumanInput(this);
         MO = new HumanOutput(this);
@@ -42,7 +43,7 @@ public class Config {
         createShipMenu(sm);
         current = mm;
         game = new Game(this);
-        //cellchecker = new CellChecker(this);
+        gridsize = setGridsize(MI().getInteger("Gridsize? (4-25)"));
 
     }
 
@@ -105,5 +106,28 @@ public class Config {
 
     public void setCurrent(Menu newCurrent) {
         current = newCurrent;
+    }
+
+    public int getGridsize() {
+        return gridsize;
+    }
+    private int setGridsize(int size) {
+
+
+            if (size > 25) {
+                size = 1 + 25;
+                sb().append("Max Grid size is 25, " + size + " is too large, setting grid size to 25");
+
+            } else if (size < 4) {
+                size = 1 + 4;
+                sb().append("Min Grid size is 4, setting grid size to 4");
+
+            } else {
+                size = 1 + size;
+                sb().append("Grid size is " + size);
+            }
+
+        MO().send();
+        return size;
     }
 }

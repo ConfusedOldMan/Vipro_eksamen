@@ -25,26 +25,27 @@ public class Main {
        //net.createGrid();
        int i = 0 ;
        //startsteps, for test
-        Input script = new ScriptInput(root);
+        //Input script = new ScriptInput(root);
         //Input temp = root.MI();
-        root.MI = script;
+        //root.MI = script;
         //root.MO().send(root.current().listCommands());
-        script.setInput("pm");
-        //root.current().getCommand();
-        script.setInput("cp");
-        //root.current().getCommand();
-        script.setInput("human"); //player type
-        script.setInput("hjk"); //player1 name
-        script.setInput("10");//gridsize
-        script.setInput("sm");
-        script.setInput("ps");
-        script.setInput("1");
-        script.setInput("submarine");
-        script.setInput("c7");
-        script.setInput("ps");
-        script.setInput("1");
-        script.setInput("battleship");
-        script.setInput("c4");
+//        script.setInput("1");
+//        script.setInput("pm");
+//        //root.current().getCommand();
+//        script.setInput("cp");
+//        //root.current().getCommand();
+//        script.setInput("human"); //player type
+//        script.setInput("hjk"); //player1 name
+//        script.setInput("10");//gridsize
+//        script.setInput("sm");
+//        script.setInput("ps");
+//        script.setInput("1");
+//        script.setInput("submarine");
+//        script.setInput("c7");
+//        script.setInput("ps");
+//        script.setInput("1");
+//        script.setInput("battleship");
+//        script.setInput("c4");
 
 //TODO Move standard methods to node abstract class,
 // handle regex input for collumns higher than 9

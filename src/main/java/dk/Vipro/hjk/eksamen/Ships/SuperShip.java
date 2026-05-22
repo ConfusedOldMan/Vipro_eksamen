@@ -32,7 +32,7 @@ abstract class SuperShip implements Ship {
 
     @Override
     public ArrayList<Cells> getPos() {
-        return null;
+        return this.position;
     }
 
     //Checks Startcell, if not ok, exits

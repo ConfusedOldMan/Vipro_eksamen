@@ -18,21 +18,20 @@ public class Menu extends Node implements Menus {
 
     @Override
     public String listCommands() {
-        StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append(name).append(":\n");
+        config.sb().append(name).append(":\n");
         if (children.isEmpty()) {
-           stringBuilder.append("Menu is empty");
+           config.sb().append("Menu is empty");
         }
         else
            for (Node node : children){
                if (node instanceof Command){
-               stringBuilder.append(node.getName()+"("+node.getShortcut()+")");
+               config.sb().append(node.getName()+"("+node.getShortcut()+")");
                if (node != children.getLast()) {
-                   stringBuilder.append("\n");
+                   config.sb().append("\n");
                }
                }
             }
-        return stringBuilder.toString();
+        return config.sb().toString();
     }
 
     @Override
@@ -64,14 +63,12 @@ public class Menu extends Node implements Menus {
     @Override
     public void addCommand(Command command) {
         children.add((Node) command);
-        //sb.append("Adding Command: "+command.getName());
 
     }
 
     @Override
     public void addMenu(Menus menu) {
         this.children.add((Node) menu);
-        //sb.append("Adding Menu: "+Menu.getName());
 
     }
 

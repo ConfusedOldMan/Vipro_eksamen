@@ -3,7 +3,6 @@ package dk.Vipro.hjk.eksamen.CommandsandMenus;
 import dk.Vipro.hjk.eksamen.Interfaces.Command;
 import dk.Vipro.hjk.eksamen.Interfaces.Player;
 import dk.Vipro.hjk.eksamen.Interfaces.Ship;
-import dk.Vipro.hjk.eksamen.Ships.Battleship;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
 import java.util.ArrayList;
@@ -12,6 +11,7 @@ public class ComPlaceShip extends Node implements Command {
     private Config config;
     String name = "Place Ship";
     String shortut = "PS";
+    boolean horizontal = false;
 
     public ComPlaceShip(Config config) {
         this.config = config;
@@ -19,20 +19,24 @@ public class ComPlaceShip extends Node implements Command {
 
     @Override
     public void execute() {
-        config.game.listPlayers();
-        Player player = config.game.getPlayer(config.MI().getInteger("Which Player wants to place ship?\n(Input player number)"));
-
-        ArrayList <Ship> unplaced = player.getMyUnplacedShips();
-        if (!unplaced.isEmpty()) {
-            ListUnplacedShips(unplaced);
-            Ship ship = getShip(unplaced);
-            boolean horizontal = false;
-            if (ship != null && player != null) {
-                player.getOwnGrid().drawOwnGrid(player);
-                ship.setPos(player, config.MI().getInput("StartCell"), horizontal);
-            }
-        }
-        else config.MO().send("All ships have been placed for player " + player.getName());
+        config.game().listPlayers();
+        Player player = config.game().getPlayer(config.MI().getInteger("Which Player wants to place ship?\n(Input player number)"));
+       if (player != null) {
+           ArrayList<Ship> unplaced = player.getMyUnplacedShips();
+           if (!unplaced.isEmpty()) {
+               ListUnplacedShips(unplaced);
+               Ship ship = getShip(unplaced);
+               getDirection();
+               setDirection();
+               String startCell = config.MI().getInput("StartCell");
+               if (startCell.isEmpty()) {
+                   config.MO().send("No input\n");
+               } else if (ship != null && player != null && !startCell.isEmpty()) {
+                   player.getOwnGrid().drawOwnGrid(player);
+                   ship.setPos(player, startCell, horizontal);
+               }
+           } else config.MO().send("All ships have been placed for player " + player.getName());
+       }
     }
 
     @Override
@@ -75,5 +79,24 @@ public class ComPlaceShip extends Node implements Command {
             }
         }
         return ship;
+    }
+    private void setDirection(){
+        String direction = config.MI().getInput("Direction for ship-placement, (h)orizontal or (v)ertical?");
+        if (direction.equals("h")) {
+            config.MO().send("Direction set to horizontal");
+            horizontal = true;
+        }
+        else if (direction.equals("v")) {
+            config.MO().send("Direction set to vertical");
+            horizontal = false;
+        }
+        else {
+            config.MO().send("Invalid direction input)");
+        }
+    }
+
+    private boolean getDirection(){
+
+        return horizontal;
     }
 }

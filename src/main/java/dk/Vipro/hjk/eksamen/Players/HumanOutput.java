@@ -18,7 +18,8 @@ public class HumanOutput implements Output {
 
     @Override
     public void send(String message) {
-        System.out.println(message);
+        System.out.println(message+"\u001B[0m");
+
         if (config.sb().length() != 0) {
             config.sb().delete(0, config.sb().length());
         }

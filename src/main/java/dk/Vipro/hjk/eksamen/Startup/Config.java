@@ -1,14 +1,11 @@
 package dk.Vipro.hjk.eksamen.Startup;
 
-import dk.Vipro.hjk.eksamen.Board.Cell;
+
 import dk.Vipro.hjk.eksamen.Board.CellChecker;
 import dk.Vipro.hjk.eksamen.Board.Game;
 import dk.Vipro.hjk.eksamen.CommandsandMenus.Menu;
 import dk.Vipro.hjk.eksamen.CommandsandMenus.NodeFact;
-import dk.Vipro.hjk.eksamen.Interfaces.Input;
-import dk.Vipro.hjk.eksamen.Interfaces.NodeFactory;
-import dk.Vipro.hjk.eksamen.Interfaces.Output;
-import dk.Vipro.hjk.eksamen.Interfaces.Player;
+import dk.Vipro.hjk.eksamen.Interfaces.*;
 import dk.Vipro.hjk.eksamen.Players.HumanInput;
 import dk.Vipro.hjk.eksamen.Players.HumanOutput;
 import dk.Vipro.hjk.eksamen.Ships.ShipFactory;
@@ -24,8 +21,8 @@ public class Config {
     private Menu pm;
     private Menu sm;
     private Menu current;
-    public Game game;
-    public CellChecker cc;
+    private Gameloop game;
+    private CellChecker cc;
     private final int gridsize;
 
 //Sets up "global methods" that can be called from every other class, since config is passed into every constructor
@@ -43,7 +40,9 @@ public class Config {
         createShipMenu(sm);
         current = mm;
         game = new Game(this);
+        cc = new CellChecker(this);
         gridsize = setGridsize(MI().getInteger("Gridsize? (4-25)"));
+
 
     }
 
@@ -68,16 +67,23 @@ public class Config {
 
     private void createShipMenu(Menu sm) {
         sm.addCommand(nodefactory.createCommand("CPS")); //ComPlaceShip
-        sm.addCommand(nodefactory.createCommand("CRS")); //ComRotateship
+        sm.addCommand(nodefactory.createCommand("DOG")); //ComDrawOwnGrid
         sm.addCommand(nodefactory.createCommand("CCM", mm));//ComChangemenu to main
         sm.addCommand(nodefactory.createCommand("CCM", pm));//ComChangemenu to ship
-        sm.addCommand(nodefactory.createCommand("CE")); //ComExit
+        sm.addCommand(nodefactory.createCommand("CE"));;//ComExit
 
     }
 
 
     public StringBuilder sb() {
         return sb;
+    }
+
+    public CellChecker cc() {
+        return cc;
+    }
+    public Gameloop game() {
+        return game;
     }
 
     public Output MO() {
@@ -124,10 +130,22 @@ public class Config {
 
             } else {
                 size = 1 + size;
-                sb().append("Grid size is " + size);
+                sb().append("\u001B[32;1m"+"Grid size is " + (size-1));
             }
 
         MO().send();
         return size;
     }
 }
+
+/*
+public class Colors {
+    public static final String RESET  = "\u001B[0m";
+    public static final String RED    = "\u001B[31m";
+    public static final String GREEN  = "\u001B[32m";
+    public static final String YELLOW = "\u001B[33m";
+    public static final String BLUE   = "\u001B[34m";
+    public static final String PURPLE = "\u001B[35m";
+    public static final String CYAN   = "\u001B[36m";
+    public static final String WHITE  = "\u001B[37m";
+ */

@@ -18,7 +18,7 @@ public class ComCreatePlayer extends Node implements Command {
 
     @Override
     public void execute() {
-        if (config.game.checkPlayers()) {
+        if (config.game().checkPlayers()) {
             String type = getType();
             if (type.equalsIgnoreCase("Human")) {
                 createHumanPlayer();
@@ -72,6 +72,6 @@ public class ComCreatePlayer extends Node implements Command {
         config.sb().append("Player " + humanPlayer.getName() + " Created");
         config.MO().send();
         humanPlayer.getOwnGrid().drawOwnGrid(humanPlayer);
-        config.game.addPlayer(humanPlayer);
+        config.game().addPlayer(humanPlayer);
     }
 }

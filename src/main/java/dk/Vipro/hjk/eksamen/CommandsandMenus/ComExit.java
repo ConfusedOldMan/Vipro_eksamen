@@ -6,7 +6,7 @@ import dk.Vipro.hjk.eksamen.Startup.Config;
 
 public class ComExit extends Node implements Command {
     private Config config;
-    String name = "Exit";
+    String name = "Exit Game";
     String shortut = "Exit";
 
     public ComExit(Config config) {

@@ -19,36 +19,46 @@ public class Main {
     static void main() {
        Config root = new Config();
 
-       //Grids net = new Grids(root);
-       //Player p = new HumanPlayer(root);
-       //net.setGridSize(10);
-       //net.createGrid();
-       int i = 0 ;
+
+
        //startsteps, for test
-        //Input script = new ScriptInput(root);
-        //Input temp = root.MI();
-        //root.MI = script;
-        //root.MO().send(root.current().listCommands());
+        Input script = new ScriptInput(root);
+        Input temp = root.MI();
+        root.MI = script;
+        root.MO().send(root.current().listCommands());
 //        script.setInput("1");
-//        script.setInput("pm");
-//        //root.current().getCommand();
-//        script.setInput("cp");
-//        //root.current().getCommand();
-//        script.setInput("human"); //player type
-//        script.setInput("hjk"); //player1 name
-//        script.setInput("10");//gridsize
-//        script.setInput("sm");
-//        script.setInput("ps");
-//        script.setInput("1");
-//        script.setInput("submarine");
-//        script.setInput("c7");
-//        script.setInput("ps");
-//        script.setInput("1");
-//        script.setInput("battleship");
-//        script.setInput("c4");
+        script.setInput("pm");
+        script.setInput("cp");
+        script.setInput("human"); //player type
+        script.setInput("hjk"); //player1 name
+        script.setInput("10");//gridsize
+        script.setInput("sm");
+        script.setInput("ps");
+        script.setInput("1");
+        script.setInput("submarine");
+        script.setInput("v");
+        script.setInput("a1");
+        script.setInput("ps");
+        script.setInput("1");
+        script.setInput("destroyer");
+        script.setInput("v");
+        script.setInput("d1");
+        script.setInput("ps");
+        script.setInput("1");
+        script.setInput("battleship");
+        script.setInput("v");
+        script.setInput("b1");
+        script.setInput("ps");
+        script.setInput("1");
+        script.setInput("carrier");
+        script.setInput("v");
+        script.setInput("c1");
+
+
 
 //TODO Move standard methods to node abstract class,
-// handle regex input for collumns higher than 9
+// Update commands, delete player, begin game, draw own grid (if needed)?, rotate ship
+// New menu in "gamemode" with take turns, draw grid and exit.
 
         //root.MI = temp;
 

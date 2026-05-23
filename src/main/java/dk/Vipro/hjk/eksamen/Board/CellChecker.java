@@ -17,13 +17,6 @@ public class CellChecker implements CellCheck {
         this.config = config;
     }
 
-    @Override
-    public boolean isCellPlaceable(Grid grid, String cell) {
-        boolean result = false;
-        result = isCellOnGrid(grid, cell);
-
-        return false;
-    }
 
     @Override
     public boolean isCellOnGrid(Grid grid, String cell) {
@@ -97,13 +90,36 @@ public class CellChecker implements CellCheck {
         this.config = c;
     }
 
+    @Override
+    public int getRow(Grid grid, String cell) {
+        int r = -1;
+        if (isCellOnGrid(grid, cell)){
+            CellConversion(cell);
+            r = this.row;
+        }
+        return r;
+    }
+
+    @Override
+    public int getCol(Grid grid, String cell) {
+        int c = -1;
+        if (isCellOnGrid(grid, cell)){
+            CellConversion(cell);
+            c = this.col;
+        }
+        return c;
+    }
+
     private void CellConversion(String cell) {
-        this.col = cell.toUpperCase().charAt(0)-64;
-        this.row = cell.charAt(1)-48;
-        if (cell.length()>2) {
-            this.row = this.row+9+cell.charAt(2)-48;}
-        //IO.println("From 'CellConversion'"+this.row+" "+this.col);
-        return;
+        this.col = cell.toUpperCase().charAt(0) - 64;
+        this.row = cell.charAt(1) - 48;
+        if (cell.length() > 2) {
+            //String str = String.valueOf(cell.charAt(1))+String.valueOf(cell.charAt(2));
+            this.row = Integer.parseInt(cell.valueOf(cell.charAt(1))+cell.valueOf(cell.charAt(2)));
+
+            //IO.println("From 'CellConversion'"+"String"+"This row"+this.row+" this col "+this.col);
+            return;
+        }
     }
 
 }

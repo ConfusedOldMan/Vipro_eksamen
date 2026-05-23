@@ -22,14 +22,14 @@ public class NodeFact implements NodeFactory {
     public Command createCommand(String type) {
         Command command;
         switch (type) {
-            case ("CBG") ->command  = new ComBeginGame(config);
-            case ("CCM") ->command  = new ComChangeMenu(config);
-            case ("CCP") ->command  = new ComCreatePlayer(config);
-            case ("CE")  ->command  = new ComExit(config);
-            case ("CPS") ->command  = new ComPlaceShip(config);
-            case ("CRS") ->command  = new ComRotateShip(config);
-            case ("CTT") ->command  = new ComTakeTurn(config);
-            case ("CDP") ->command  = new ComDeletePlayer(config);
+            case ("CBG") ->command = new ComBeginGame(config);
+            case ("CCM") ->command = new ComChangeMenu(config);
+            case ("CCP") ->command = new ComCreatePlayer(config);
+            case ("CE")  ->command = new ComExit(config);
+            case ("CPS") ->command = new ComPlaceShip(config);
+            case ("CTT") ->command = new ComTakeTurn(config);
+            case ("CDP") ->command = new ComDeletePlayer(config);
+            case ("DOG") ->command = new ComDrawOwnGrid(config);
             default -> command = null;
         }
         //IO.println("Command created: "+command.getName());

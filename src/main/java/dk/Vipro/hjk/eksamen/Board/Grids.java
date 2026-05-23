@@ -168,10 +168,8 @@ public class Grids implements Grid {
     // prints row integer instead of status for column 0, because status is char type.
     private void printCol0(Cell cell) {
         if (cell.getr() < 10) {
-            //IO.print(" "); //If row <10 put space in front
             config.sb().append(" ");
         }
-        //IO.print(cell.getr() + " ");
         config.sb().append(cell.getr()+" ");
 
     }
@@ -187,6 +185,10 @@ public class Grids implements Grid {
 
     private void printCell(Cell cell) {
             //IO.print(cell.getStatus() + " ");
+        if (cell.getStatus() != 'O' && cell.getr() != 0) {
+            config.sb().append("\u001b[33m");
+        }
+        else config.sb().append("\u001b[0m");
         config.sb().append(cell.getStatus()+" ");
     }
 }

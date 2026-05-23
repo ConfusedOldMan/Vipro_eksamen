@@ -3,6 +3,7 @@ package dk.Vipro.hjk.eksamen.Ships;
 
 import dk.Vipro.hjk.eksamen.Board.Cell;
 import dk.Vipro.hjk.eksamen.Board.CellChecker;
+import dk.Vipro.hjk.eksamen.Interfaces.CellCheck;
 import dk.Vipro.hjk.eksamen.Interfaces.Cells;
 import dk.Vipro.hjk.eksamen.Interfaces.Player;
 import dk.Vipro.hjk.eksamen.Interfaces.Ship;
@@ -39,16 +40,17 @@ abstract class SuperShip implements Ship {
     // If ok, then adds ship horizontally or vertically depending on boolean
     @Override
     public void setPos(Player player, String Startcell, boolean horizontal) {
-        CellChecker cc = new CellChecker(this.config);
+        CellChecker cc = config.cc();
         Cell cells[][] = player.getOwnGrid().getCellsonGrid();
         //Checks if startcell is on grid and unoccupied, is ready adds startcell to "position" arraylist
         if (!cc.isCellAlreadyOccupied(player.getOwnGrid(), Startcell)) {
+
             for (int i = 0; i < cells.length-1; i++) {
+
                 for (int j = 0; j < cells[i].length - 1; j++) {
                     Cell temp = cells[i][j];
-//                    System.out.println("Startcell:"+Startcell + " temp.getlocation():"+temp.getLocation());
+
                     if (Startcell.equalsIgnoreCase(temp.getLocation())) {
-                        //System.out.println("i"+i + "" +"j"+j);//testing only
                         position.add(temp);
                         updateCellWithShip(false);
                     }
@@ -74,37 +76,21 @@ abstract class SuperShip implements Ship {
         }
         System.out.println();
     }
-    //Translates cellname to a "row" in cell[][] array
-    private int convertStringCellToRowPos(String cell) {
-        int temp = cell.charAt(1) - 48;
-        //System.out.println("convertStringCellToRowPos"+temp);
-        return cell.charAt(1) - 48;
-    }
-    //Translates cellname to a "collum" in cell[][] array
-    private int convertStringCellToColPos(String cell) {
-        int temp =cell.toUpperCase().charAt(0)-64;
-        //System.out.println("convertStringCellToColPos"+temp);
-        return cell.toUpperCase().charAt(0)-64;
-    }
 
     //Adds ship horizontally to cells/grid, checks if cell is already occupied
     private void addHorizontal(CellChecker cc, Cell cells[][], Player player) {
         int count = this.getSize()-1;
-        //System.out.println("count"+count);
-        int r = convertStringCellToRowPos(position.get(0).getLocation());
-        int c = convertStringCellToColPos(position.get(0).getLocation());
-        //System.out.println("r"+r+" c"+c);
-        //System.out.println("position.get(0).getLocation()"+position.get(0).getLocation());
+
+        int r = cc.getRow(player.getOwnGrid(), position.get(0).getLocation());
+        int c = cc.getCol(player.getOwnGrid(), position.get(0).getLocation());
+
         for (int i = 0; i < count; i++) {
 
-            if (!cc.isCellAlreadyOccupied(player.getOwnGrid(), cells[r][c+1+i].getLocation() )) {
-          //      System.out.println(cells[r][c+1+i].getLocation());
+            if ((c+1+i) < cells[r].length && !cc.isCellAlreadyOccupied(player.getOwnGrid(), cells[r][c+1+i].getLocation() )) {
                 position.add(cells[r][c + 1 + i]);
-            //    System.out.println("position.getLast().getLocation()"+position.getLast().getLocation());
                 updateCellWithShip(false);
             }
             else {
-                //config.MO().send("Cell "+cells[r][c+1+i].getLocation()+" not on Grid or already occupied.\n"+this.getType()+" has not been placed.");
                 config.MO().send(this.getType()+" has not been placed.");
                 updateCellWithShip(true);
                 break;
@@ -113,23 +99,17 @@ abstract class SuperShip implements Ship {
         }
     }
     //Adds ship vertically to cells/grid, checks if cell is already occupied
-    //TODO doesnt work yet
     private void addVertical(CellChecker cc, Cell cells[][], Player player) {
         int count = this.getSize() - 1;
-        System.out.println("count"+count);
-        int r = convertStringCellToRowPos(position.get(0).getLocation());
-        int c = convertStringCellToColPos(position.get(0).getLocation());
-        System.out.println("r"+r+" c"+c);
-        System.out.println("position.get(0).getLocation()"+position.get(0).getLocation());
+        int r = cc.getRow(player.getOwnGrid(), position.get(0).getLocation());
+        int c = cc.getCol(player.getOwnGrid(), position.get(0).getLocation());
         for (int i = 0; i < count; i++) {
 
-            if (!cc.isCellAlreadyOccupied(player.getOwnGrid(), cells[r + 1 + i][c].getLocation())) {
+            if (((r + 1 + i) < cells.length) && (!cc.isCellAlreadyOccupied(player.getOwnGrid(), cells[r + 1 + i][c].getLocation()))) {
                 System.out.println(cells[r+1+i][c].getLocation());
                 position.add(cells[r + 1 + i][c]);
-                System.out.println("position.getLast().getLocation()"+position.getLast().getLocation());
                 updateCellWithShip(false);
             } else {
-                //config.MO().send("Cell "+cells[r + 1 + i][c].getLocation()+" not on Grid or already occupied.\n"+this.getType()+" has not been placed.");
                 config.MO().send(this.getType() + " has not been placed.");
                 updateCellWithShip(true);
                 break;
@@ -217,6 +197,19 @@ abstract class SuperShip implements Ship {
     public String getType() {
         return this.type;
     }
+// Former methods, can be deleted at some point
+//    //Translates cellname to a "row" in cell[][] array
+//    private int convertStringCellToRowPos(String cell) {
+//        int temp = cell.charAt(1) - 48;
+//        //System.out.println("convertStringCellToRowPos"+temp);
+//        return cell.charAt(1) - 48;
+//    }
+//    //Translates cellname to a "collum" in cell[][] array
+//    private int convertStringCellToColPos(String cell) {
+//        int temp =cell.toUpperCase().charAt(0)-64;
+//        //System.out.println("convertStringCellToColPos"+temp);
+//        return cell.toUpperCase().charAt(0)-64;
+//    }
 
 }
 

@@ -18,7 +18,7 @@ public class Menu extends Node implements Menus {
 
     @Override
     public String listCommands() {
-        config.sb().append(name).append(":\n");
+        config.sb().append("\u001b[36m").append(name).append(":\n").append("\u001b[0m");
         if (children.isEmpty()) {
            config.sb().append("Menu is empty");
         }
@@ -36,14 +36,14 @@ public class Menu extends Node implements Menus {
 
     @Override
     public void getCommand() {
-        String command = config.MI().getInput("Type Command or shortcut.\nReady.");
+        String command = config.MI().getInput("\nType Command or shortcut.\nReady.");
         command = command.toLowerCase();
 
         if (command.isEmpty()) {
-            config.MO().send("No Input?");
+            config.MO().send("\nNo Input?\n");
             return;
         }
-        if (command.matches("\\w{1}\\d{1}")) {
+        if (command.matches("\\D{1}\\d{1,2}")) {
             config.MO().send(config.sb().append("Takes shot at "+command).toString());
             return;
         }
@@ -56,7 +56,7 @@ public class Menu extends Node implements Menus {
             }
         }
 
-        config.MO().send("?SYNTAX ERROR");
+        config.MO().send("\u001B[31m"+"?SYNTAX ERROR\n"+"\u001B[0m");
 
     }
 

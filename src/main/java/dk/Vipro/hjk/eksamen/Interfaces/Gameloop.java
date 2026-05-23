@@ -6,7 +6,7 @@ public interface Gameloop {
     void addPlayer(Player player);
     void clearBoard();
     void playGame();
-    void playerStatus(Player player);
+    boolean playerStatus();
     Player getPlayer(int player);
     void listPlayers();
 

@@ -8,7 +8,6 @@ public interface Grid {
     Grid drawOpponentGrid(Player opponent);
     void setGridSize(int size);
     Grid createGrid();
-    int getGridSize();
     Cell[][]  getCellsonGrid();
     void setConfig(Config c);
 }

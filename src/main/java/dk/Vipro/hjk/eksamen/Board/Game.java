@@ -10,6 +10,8 @@ public class Game implements Gameloop {
     int turn = 0;
     Config config;
     private int gridSize;
+    boolean gamestarted = false;
+    private int currentplayer;
 
     public Game(Config config) {
         this.config = config;
@@ -48,8 +50,6 @@ public class Game implements Gameloop {
                 else {
                     playerlist[1] = player;
                 }
-
-
         }
     }
 
@@ -61,13 +61,34 @@ public class Game implements Gameloop {
 
     @Override
     public void playGame() {
+        if (playerStatus()) {
+            gamestarted = true;
+            currentplayer = 0;
+        }
+        config.setCurrent(config.gm());
 
+
+
+
+
+        System.out.println("Game not started");
     }
 
+    //Are players ready to begin game? Both players created, all ships placed
     @Override
-    public void playerStatus(Player player) {
-
+    public boolean playerStatus() {
+        boolean ready = false;
+        if (checkPlayers()) {
+            for (int i = 0; i < playerlist.length; i++) {
+                if (playerlist[i].getMyUnplacedShips() == null) {
+                    ready = true;
+                }
+            }
+        }
+        return ready;
     }
+
+
 
     @Override
     public Player getPlayer(int player) {
@@ -85,12 +106,10 @@ public class Game implements Gameloop {
 
             if (playerlist[i]!= null) {
                 int pnum = i+1;
-                config.sb().append("Player "+pnum+" "+playerlist[i].getName());
+                config.sb().append("Player "+pnum+" "+playerlist[i].getName()+"\n");
             }
         }
         config.MO().send();
-
-
     }
 
 }

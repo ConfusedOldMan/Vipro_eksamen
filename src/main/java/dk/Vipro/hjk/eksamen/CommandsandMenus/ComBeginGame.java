@@ -14,9 +14,9 @@ public class ComBeginGame extends Node implements Command {
 
     @Override
     public void execute() {
-        IO.println("Com Begin Game");
+        config.game().playGame();
 
-        //Todo Not possible to start game without both players created and all ships placed
+
 
     }
 

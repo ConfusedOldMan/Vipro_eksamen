@@ -32,8 +32,6 @@ public class NodeFact implements NodeFactory {
             case ("DOG") ->command = new ComDrawOwnGrid(config);
             default -> command = null;
         }
-        //IO.println("Command created: "+command.getName());
-        //sb.append("Command created: "+command.getName()+"\n");
        return command;
 
     }

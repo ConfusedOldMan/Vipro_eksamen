@@ -4,7 +4,7 @@ package dk.Vipro.hjk.eksamen.Startup;
 import dk.Vipro.hjk.eksamen.Board.CellChecker;
 import dk.Vipro.hjk.eksamen.Board.Game;
 import dk.Vipro.hjk.eksamen.CommandsandMenus.Menu;
-import dk.Vipro.hjk.eksamen.CommandsandMenus.NodeFact;
+
 import dk.Vipro.hjk.eksamen.Interfaces.*;
 import dk.Vipro.hjk.eksamen.Players.HumanInput;
 import dk.Vipro.hjk.eksamen.Players.HumanOutput;
@@ -20,6 +20,7 @@ public class Config {
     private Menu mm;
     private Menu pm;
     private Menu sm;
+    private Menu gm;
     private Menu current;
     private Gameloop game;
     private CellChecker cc;
@@ -30,49 +31,21 @@ public class Config {
         MI = new HumanInput(this);
         MO = new HumanOutput(this);
         //MO = new ReverseOut();
-        this.shipfactory = new ShipFactory(this);
-        this.nodefactory = new NodeFact(this);
-        this.pm = nodefactory.createMenu("Player Menu");
-        this.mm = nodefactory.createMenu("Main Menu");
-        this.sm = nodefactory.createMenu("Ship Menu");
-        createMainMenu(mm);
-        createPlayerMenu(pm);
-        createShipMenu(sm);
-        current = mm;
-        game = new Game(this);
-        cc = new CellChecker(this);
-        gridsize = setGridsize(MI().getInteger("Gridsize? (4-25)"));
+        Startup start = new Startup(this);
+
+         mm = start.mm();
+         pm = start.gm() ;
+         sm = start.sm() ;
+         gm = start.gm() ;
+         shipfactory = start.getShipfactory();
+         current = mm;
+         game = new Game(this);
+         cc = new CellChecker(this);
+         gridsize = setGridsize(MI().getInteger("Gridsize? (4-25)"));
 
 
     }
 
-    private void createMainMenu(Menu mm) {
-        mm.addCommand(nodefactory.createCommand("CBG")); //ComBeginGame
-        mm.addCommand(nodefactory.createCommand("CCM", pm)); //ComChangeMenu ->player menu
-        mm.addCommand(nodefactory.createCommand("CCM", sm)); //ComChangeMenu -> shipmenu
-        mm.addCommand(nodefactory.createCommand("CTT")); //ComTakeTurn
-        mm.addCommand(nodefactory.createCommand("CE")); //ComExit
-
-    }
-
-    private void createPlayerMenu(Menu pm) {
-        pm.addCommand(nodefactory.createCommand("CCP")); //Create player
-        pm.addCommand(nodefactory.createCommand("CDP")); //Delete player
-        pm.addCommand(nodefactory.createCommand("CCM", mm));//ComChangemenu -> main
-        pm.addCommand(nodefactory.createCommand("CCM", sm)); //ComChangeMenu -> shipmenu
-        pm.addCommand(nodefactory.createCommand("CE")); //ComExit
-
-
-    }
-
-    private void createShipMenu(Menu sm) {
-        sm.addCommand(nodefactory.createCommand("CPS")); //ComPlaceShip
-        sm.addCommand(nodefactory.createCommand("DOG")); //ComDrawOwnGrid
-        sm.addCommand(nodefactory.createCommand("CCM", mm));//ComChangemenu to main
-        sm.addCommand(nodefactory.createCommand("CCM", pm));//ComChangemenu to ship
-        sm.addCommand(nodefactory.createCommand("CE"));;//ComExit
-
-    }
 
 
     public StringBuilder sb() {
@@ -104,6 +77,10 @@ public class Config {
 
     public Menu sm() {
         return sm;
+    }
+
+    public Menu gm() {
+        return gm;
     }
 
     public Menu current() {

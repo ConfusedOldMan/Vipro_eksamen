@@ -23,7 +23,6 @@ public class Grids implements Grid {
 
     //TODO Sæt tab mellem grid og skibe på samme linje?
 
-    // stringbuilder til grids?
     @Override
     public Grids drawOwnGrid(Player player) {
         config.sb().append("Own Grid: ");
@@ -39,6 +38,11 @@ public class Grids implements Grid {
         config.sb().append("Opponents Grid: ");
         drawGrid(gridArray, false);
         config.sb().append("\n");
+        if (config.game().getGameState()) {
+            config.game().listFloatingships();
+            config.sb().append("\n");
+        }
+
 //        config.sb().append("End of Draw opponent grid loop");
         config.MO().send();
         return this;
@@ -78,7 +82,6 @@ public class Grids implements Grid {
             for (int c = 0; c < this.size; c++) {
                 Cell cell = new Cell(r, c);
                 setStartStatus(cell);
-                cell.setNeighbours();
                 gridArray[r][c] = cell;
 
             }
@@ -120,6 +123,7 @@ public class Grids implements Grid {
 
 
         for (int r = 0; r < gridArray.length; r++) {
+            //config.sb().append("\n\t\t\t\t\t\t\t\t\t");
             config.sb().append("\n");
             for (int c = 0; c < gridArray[r].length; c++) {
 
@@ -156,8 +160,8 @@ public class Grids implements Grid {
     //if printing opponent cell that has part of a ship, but not been fired at, print as if cell is empty
     //else call regular printcell
     private void printOpponentCell(Cell cell) {
-        if ((cell.getr() != 0) && (cell.getStatus() != 'O') && (cell.getStatus() != '*') && (cell.getStatus() != 216)) {
-            config.sb().append("O ");
+        if ((cell.getr() != 0) && (cell.getStatus() != 'O') && (cell.getStatus() != '*') && (cell.getStatus() != '0')) {
+            config.sb().append("\u001b[0m"+"O ");
         }
         else printCell(cell);
     }

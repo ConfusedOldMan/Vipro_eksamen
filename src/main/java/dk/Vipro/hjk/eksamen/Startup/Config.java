@@ -41,6 +41,7 @@ public class Config {
          current = mm;
          game = new Game(this);
          cc = new CellChecker(this);
+
          gridsize = setGridsize(MI().getInteger("Gridsize? (4-25)"));
 
 

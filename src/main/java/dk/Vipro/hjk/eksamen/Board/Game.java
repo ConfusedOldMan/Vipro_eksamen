@@ -1,15 +1,13 @@
 package dk.Vipro.hjk.eksamen.Board;
 
-import dk.Vipro.hjk.eksamen.Interfaces.Cells;
-import dk.Vipro.hjk.eksamen.Interfaces.Gameloop;
-import dk.Vipro.hjk.eksamen.Interfaces.Player;
+import dk.Vipro.hjk.eksamen.Interfaces.*;
+
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
 public class Game implements Gameloop {
     public Player[] playerlist = new Player[2];
-    int turn = 0;
+    int turn = 1;
     Config config;
-    private int gridSize;
     boolean gamestarted = false;
     private int currentplayer;
 
@@ -17,9 +15,45 @@ public class Game implements Gameloop {
         this.config = config;
     }
 
+    //Primary method for a player turn. Takes a cell input from command menu. Checks if cell is on grid, previously shot at
+    //and if it has a ship. Calls setStatus on cell and ShipTakesDamage if a hit, otherwise calls setStatus on cell.
     @Override
-    public Boolean fireShot(Cells cell) {
-        return null;
+    public Boolean fireShot(String cell) {
+        Grid otherplayersgrid = getOtherPlayer().getOwnGrid();
+
+        if (config.cc().isCellOnGrid(otherplayersgrid, cell)) {
+            Cell hit = otherplayersgrid.getCellsonGrid()[config.cc().getRow(otherplayersgrid, cell)][config.cc().getCol(otherplayersgrid, cell)];
+
+            if (!config.cc().isCellAlreadyShot(otherplayersgrid, cell)) {
+
+                if (config.cc().isCellAlreadyOccupied(otherplayersgrid, cell)) {
+                    config.sb().append("Takes shot at "+cell.toUpperCase() + "... It was a hit!\n");
+                    hit.setStatus('*');
+                    shipTakesDamage(hit);
+                    config.MO().send();
+
+                }
+                else {
+                    config.MO().send("Takes shot at "+cell.toUpperCase() + "... It was a miss.");
+                    hit.setStatus('0');
+                }
+
+
+            }
+        }
+        if (!doesOpponentHaveFloatingShips(getOtherPlayer())) {
+            this.turn++;
+            this.currentplayer = (currentplayer + 1) % playerlist.length;
+        }
+        else {
+            config.sb().append(getOtherPlayer().getName()+" has no floating ships left! All has been sunk by "+getCurrentPlayer().getName()+"!\n\n");
+            config.sb().append("The battle was over in "+this.turn+" turns\n\n"+"\u001B[35m"+"Congratulations ");
+            config.sb().append(getCurrentPlayer().getName()+" on your victory!"+"\u001B[0m");
+            config.MO().send();
+        }
+        config.MI().getInput("Press enter to continue");
+        return true;
+
     }
 
     @Override
@@ -58,15 +92,32 @@ public class Game implements Gameloop {
     public void clearBoard() {//Clears players, grids etc, make ready for new game
 
     }
-
+//This is executed from Begin Game command. Checks if all players are created and all their ships are placed.
+//Then set gamestate to gamestarted = true. Game keeps looping until one player has run out of floating ships.
     @Override
     public void playGame() {
         if (playerStatus()) {
-            gamestarted = true;
+            setGameState();
             currentplayer = 0;
-        }
-        config.setCurrent(config.gm());
 
+            config.setCurrent(config.gm());
+
+            while (gamestarted) {
+                config.current().listCommands();
+                config.sb().append("\n This is turn "+this.turn+"\n"+playerlist[currentplayer].getName() + ", take your shot!");
+                //listFloatingships();
+                config.sb().append(" (Type cell to shoot)\n");
+
+                config.MO().send();
+                config.current().getCommand();
+
+
+                //TODO check ship has run out of unshot cells. Loop over ships and loop each ships cells? How to remember ships is sunk? Getfloating() ships? - ok
+                //TODO If null then game over?
+                //TODO also get turn counter and switchturns  - ok
+
+            }
+        }
 
 
 
@@ -78,9 +129,9 @@ public class Game implements Gameloop {
     @Override
     public boolean playerStatus() {
         boolean ready = false;
-        if (checkPlayers()) {
+        if (!checkPlayers()) {
             for (int i = 0; i < playerlist.length; i++) {
-                if (playerlist[i].getMyUnplacedShips() == null) {
+                if (playerlist[i].getMyUnplacedShips().isEmpty()) {
                     ready = true;
                 }
             }
@@ -88,19 +139,16 @@ public class Game implements Gameloop {
         return ready;
     }
 
-
-
     @Override
-    public Player getPlayer(int player) {
+    public Player getPlayer(int player) {//Returns Player based on number
         if (player > playerlist.length || playerlist[player-1] == null) {
             config.MO().send("No such player");
             return null;}
         else return playerlist[player-1];
-
     }
 
     @Override
-    public void listPlayers() {
+    public void listPlayers() {//List all created Players in game so far
         config.sb().append("Created players: \n");
         for (int i = 0; i < playerlist.length; i++) {
 
@@ -110,6 +158,57 @@ public class Game implements Gameloop {
             }
         }
         config.MO().send();
+    }
+
+    @Override
+    public void setGameState() {
+        this.gamestarted = true;
+    }
+
+    @Override
+    public boolean getGameState() {
+        return this.gamestarted;
+    }
+
+    @Override
+    public Player getCurrentPlayer(){//Returns the Player, who has the turn
+        return playerlist[currentplayer];
+    }
+
+    @Override
+    public Player getOtherPlayer() {//Returns the opponent Player
+        if  (playerlist[0] == playerlist[currentplayer]) {
+            return playerlist[1];
+        }
+        else return playerlist[0];
+    }
+
+    //Takes cell input and finds the ship, that is occupying that cell, increase ship dmg by 1.
+    @Override
+    public void shipTakesDamage(Cell cell) {
+        for (Ship s : getOtherPlayer().getMyShips()) {
+            for (Cells c : s.getPos()) {
+                if  (c.equals(cell)) {
+                    config.sb().append(s.getType()+" takes 1 damage.\n");
+                    s.takeDamage();
+
+                }
+            }
+        }
+    }
+
+    @Override
+    public void listFloatingships() {//List Ships still in game
+        config.sb().append("Opponents ships that are still floating: ");
+        for (Ship s : getOtherPlayer().getMyFloatingShip()) {
+            config.sb().append(s.getType() + " ");
+        }
+    }
+
+    @Override
+    public boolean doesOpponentHaveFloatingShips(Player player) {
+        return getOtherPlayer().getMyFloatingShip().isEmpty();
+
     }
 
 }

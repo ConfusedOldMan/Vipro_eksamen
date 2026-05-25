@@ -86,4 +86,14 @@ public class HumanPlayer implements Player {
         }
         return unplacedShips;
     }
+
+    @Override
+    public ArrayList<Ship> getMyFloatingShip() {
+        ArrayList<Ship> floatingShips = new ArrayList<>();
+        for (int i = 0; i < myships.size(); i++) {
+            if (!myships.get(i).getStatus())
+                floatingShips.add(myships.get(i));
+        }
+        return floatingShips;
+    }
 }

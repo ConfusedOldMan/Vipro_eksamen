@@ -91,6 +91,8 @@ public class Main {
             script.setInput("carrier");
             script.setInput("v");
             script.setInput("c1");
+            script.setInput("mm");
+            script.setInput("bg");
         }
 ////
 //

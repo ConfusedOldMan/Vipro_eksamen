@@ -13,4 +13,5 @@ public interface Player {
     Grid getOwnGrid();
     ArrayList<Ship> getMyShips();
     ArrayList<Ship> getMyUnplacedShips();
+    ArrayList<Ship> getMyFloatingShip();
 }

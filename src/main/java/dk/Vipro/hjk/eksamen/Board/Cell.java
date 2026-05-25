@@ -5,10 +5,7 @@ import dk.Vipro.hjk.eksamen.Startup.Config;
 
 public class Cell implements Cells {
     private Config config;
-//    Cell North = null;
-//    Cell East = null;
-//    Cell West = null;
-//    Cell South = null;
+
     char status = 'q';
     int r;
     int c;
@@ -51,18 +48,5 @@ public class Cell implements Cells {
         char col = (char) temp; //converts array position to character
         String loc = new String(col+""+this.r);
         return loc;
-    }
-
-    @Override
-    public void setNeighbours() {
-
-
-
-
-    }
-
-    @Override
-    public Cells getNeighbours() {
-        return null;
     }
 }

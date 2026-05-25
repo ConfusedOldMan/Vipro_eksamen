@@ -50,8 +50,9 @@ public class CellChecker implements CellCheck {
             switch (status) {
                 case '*', 'C', 'B', 'D', 'S' -> {
                     result = true;
-                    //IO.println(cell.toUpperCase()+" is already occupied");
-                    config.MO().send(cell.toUpperCase()+" is already occupied");
+                    if (!config.game().getGameState()) {
+                        config.MO().send(cell.toUpperCase() + " is already occupied");
+                    }
 
                 }
                 case 'O', 'Ø', 'q' -> result = false;
@@ -73,7 +74,6 @@ public class CellChecker implements CellCheck {
             char status = cellsOnGrid[this.row][this.col].getStatus();
             if (status == '*' || status == 'Ø'){
                 result = true;
-                //IO.println("You have already fired at "+cell.toUpperCase());
                 config.MO().send("You have already fired at "+cell.toUpperCase());
             }
         }

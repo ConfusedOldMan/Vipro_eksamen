@@ -1,19 +1,22 @@
 package dk.Vipro.hjk.eksamen.CommandsandMenus;
 
 import dk.Vipro.hjk.eksamen.Interfaces.Command;
+import dk.Vipro.hjk.eksamen.Interfaces.Player;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
-public class ComTakeTurn extends Node implements Command {
+public class ComDrawGrid extends Node implements Command {
     private Config config;
-    String name = "Take Turn";
-    String shortut = "TT";
+    String name = "Draw Grid";
+    String shortut = "DG";
 
-    public ComTakeTurn(Config config) {
+    public ComDrawGrid(Config config) {
         this.config = config;
     }
 
     @Override
     public void execute() {
+        Player otherPlayer = config.game().getOtherPlayer();
+        otherPlayer.getOwnGrid().drawOpponentGrid(otherPlayer);
 
     }
 

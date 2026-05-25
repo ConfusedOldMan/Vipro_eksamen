@@ -27,7 +27,7 @@ public class NodeFact implements NodeFactory {
             case ("CCP") ->command = new ComCreatePlayer(config);
             case ("CE")  ->command = new ComExit(config);
             case ("CPS") ->command = new ComPlaceShip(config);
-            case ("CTT") ->command = new ComTakeTurn(config);
+            case ("CDG") ->command = new ComDrawGrid(config);
             case ("CDP") ->command = new ComDeletePlayer(config);
             case ("DOG") ->command = new ComDrawOwnGrid(config);
             default -> command = null;

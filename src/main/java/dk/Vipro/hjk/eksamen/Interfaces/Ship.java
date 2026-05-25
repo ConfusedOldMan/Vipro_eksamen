@@ -4,7 +4,8 @@ import java.util.ArrayList;
 
 public interface Ship {
 
-    int getDamage();
+    boolean getStatus();
+    void takeDamage();
     ArrayList<Cells> getPos();
     String getType();
     void setType(String type);

@@ -17,8 +17,9 @@ abstract class SuperShip implements Ship {
     private Config config;
     private String type;
     private ArrayList<Cells> position = new ArrayList<>();
-    private int damage;
+    private int damage = 0;
     private int size;
+    boolean sunk = false;
 
     SuperShip(Config config) {
         this.config = config;
@@ -27,8 +28,17 @@ abstract class SuperShip implements Ship {
 
 
     @Override
-    public int getDamage() {
-        return this.damage;
+    public boolean getStatus() {
+        return this.sunk;
+    }
+
+    @Override
+    public void takeDamage() {
+        this.damage++;
+        if (this.damage>= this.size){
+            this.sunk = true;
+            config.sb().append("Your opponents "+this.getType()+" is sinking!\n");
+        }
     }
 
     @Override
@@ -68,11 +78,6 @@ abstract class SuperShip implements Ship {
                 printPosition();
             }
             player.getOwnGrid().drawOwnGrid(player);
-
-
-
-
-
         }
         System.out.println();
     }
@@ -172,7 +177,7 @@ abstract class SuperShip implements Ship {
         }
 
     }
-//TODO Can this work, using switch on superclass, instead of naming on the subclass
+//TODO Can this work, using switch on superclass, instead of naming on the subclass. this.getclass?
 
 //    @Override
 //    public void setType() {

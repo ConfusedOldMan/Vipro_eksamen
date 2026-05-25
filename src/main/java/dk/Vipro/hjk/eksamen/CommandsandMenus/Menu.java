@@ -44,8 +44,16 @@ public class Menu extends Node implements Menus {
             return;
         }
         if (command.matches("\\D{1}\\d{1,2}")) {
-            config.MO().send(config.sb().append("Takes shot at "+command).toString());
-            return;
+            if (config.game().getGameState()) {
+                //config.MO().send(config.sb().append("Takes shot at " + command).toString());
+                config.game().fireShot(command.toString());
+                return;
+            }
+            else {
+                config.MO().send("\nGame hasn't started yet, hold your fire!\n");
+                return;
+            }
+
         }
         for (Node node : children) {
             if (node instanceof Command && (node.getShortcut().toLowerCase().equals(command) || node.getName().toLowerCase().equals(command))) {

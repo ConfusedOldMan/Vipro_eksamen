@@ -62,7 +62,7 @@ public class Startup {
     }
 
     private void createGameMenu(Menu gm) {
-        gm.addCommand(nodefactory.createCommand("CTT")); //ComTakeTurn
+
         gm.addCommand(nodefactory.createCommand("CDG")); //ComDrawOpponentgrid
         gm.addCommand(nodefactory.createCommand("CE")); // ComExit
     }

@@ -6,8 +6,6 @@ public interface Cells {
     char getStatus(); //Cell kan fx have tegn ¤ ikke beskudt, X hit, O miss
     void setStatus(char s);
     String getLocation();
-    void setNeighbours();
-    Cells getNeighbours();
     int getr();
     int getc();
     void setConfig(Config c);

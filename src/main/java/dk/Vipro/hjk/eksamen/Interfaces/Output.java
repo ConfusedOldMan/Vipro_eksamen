@@ -7,4 +7,5 @@ public interface Output {
     void send(String message);
     void send();
     void setConfig(Config c);
+    void setPlayer(Player p);
 }

@@ -1,15 +1,7 @@
 package dk.Vipro.hjk.eksamen;
 
-import dk.Vipro.hjk.eksamen.Board.Cell;
-import dk.Vipro.hjk.eksamen.Board.CellChecker;
-import dk.Vipro.hjk.eksamen.Board.Grids;
-import dk.Vipro.hjk.eksamen.CommandsandMenus.Menu;
-import dk.Vipro.hjk.eksamen.Interfaces.CellCheck;
 import dk.Vipro.hjk.eksamen.Interfaces.Input;
-import dk.Vipro.hjk.eksamen.Interfaces.Player;
-import dk.Vipro.hjk.eksamen.Players.HumanPlayer;
 import dk.Vipro.hjk.eksamen.Players.ScriptInput;
-import dk.Vipro.hjk.eksamen.Ships.Carrier;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
 
@@ -41,8 +33,11 @@ public class Main {
             root.MI = script;
             root.MO().send(root.current().listCommands());
 
+
+
             script.setInput("pm");
             script.setInput("cp");
+//            script.setInput("computer");
             script.setInput("human");
             script.setInput("hjk");
             script.setInput("sm");
@@ -67,32 +62,37 @@ public class Main {
             script.setInput("v");
             script.setInput("c1");
             script.setInput("pm");
+
+
+
+// Player 2
             script.setInput("cp");
-            script.setInput("human");
-            script.setInput("kjh");
-            script.setInput("sm");
-            script.setInput("ps");
-            script.setInput("2");
-            script.setInput("submarine");
-            script.setInput("v");
-            script.setInput("a1");
-            script.setInput("ps");
-            script.setInput("2");
-            script.setInput("destroyer");
-            script.setInput("v");
-            script.setInput("d1");
-            script.setInput("ps");
-            script.setInput("2");
-            script.setInput("battleship");
-            script.setInput("v");
-            script.setInput("b1");
-            script.setInput("ps");
-            script.setInput("2");
-            script.setInput("carrier");
-            script.setInput("v");
-            script.setInput("c1");
-            script.setInput("mm");
-            script.setInput("bg");
+//            script.setInput("human");
+            script.setInput("computer");
+//            script.setInput("sm");
+//            script.setInput("ps");
+//            script.setInput("2");
+//            script.setInput("submarine");
+//            script.setInput("v");
+//            script.setInput("a1");
+//            script.setInput("ps");
+//            script.setInput("2");
+//            script.setInput("destroyer");
+//            script.setInput("v");
+//            script.setInput("d1");
+//            script.setInput("ps");
+//            script.setInput("2");
+//            script.setInput("battleship");
+//            script.setInput("v");
+//            script.setInput("b1");
+//            script.setInput("ps");
+//            script.setInput("2");
+//            script.setInput("carrier");
+//            script.setInput("v");
+//            script.setInput("c1");
+//            script.setInput("mm");
+//            script.setInput("bg");
+
         }
 ////
 //

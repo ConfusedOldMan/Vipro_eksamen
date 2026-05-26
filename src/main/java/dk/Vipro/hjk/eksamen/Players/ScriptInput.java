@@ -2,6 +2,7 @@ package dk.Vipro.hjk.eksamen.Players;
 
 import dk.Vipro.hjk.eksamen.Interfaces.Input;
 import dk.Vipro.hjk.eksamen.Interfaces.Output;
+import dk.Vipro.hjk.eksamen.Interfaces.Player;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
 import java.util.ArrayList;
@@ -12,6 +13,8 @@ public class ScriptInput implements Input {
     Output hout; // = new HumanOutput(config);
     public ArrayList script = new ArrayList();
     int counter = 0;
+    Player player;
+
     public ScriptInput(Config config) {
         this.config = config;
         hout = new HumanOutput(this.config);
@@ -36,7 +39,8 @@ public class ScriptInput implements Input {
             return str;
         }
         else {
-            config.MI = new HumanInput(this.config);
+            config.setMI(new HumanInput(this.config));
+
 
             //config.MO().send("list done");
             return "";
@@ -75,5 +79,10 @@ public class ScriptInput implements Input {
     public void setInput(String input) {
             String str = input;
             script.add(input);
+    }
+
+    @Override
+    public void setPlayer(Player p) {
+        this.player = p;
     }
 }

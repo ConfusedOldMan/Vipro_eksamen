@@ -15,6 +15,7 @@ public interface Gameloop {
     boolean getGameState();
     Player getCurrentPlayer();
     Player getOtherPlayer();
+    Player setCurrentPlayer(int player);
     void shipTakesDamage(Cell cell);
     void listFloatingships();
     boolean doesOpponentHaveFloatingShips(Player player);

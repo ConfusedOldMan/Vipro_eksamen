@@ -18,6 +18,8 @@ public class Grids implements Grid {
 
     public Grids(Config config) {
         this.config = config;
+        this.size = config.getGridsize();
+
     }
 
 
@@ -49,30 +51,17 @@ public class Grids implements Grid {
     }
     @Override
     public void setGridSize(int size) {
-
-            if (size > 25) {
-                this.size = 1 + 25;
-                config.sb().append("Max Grid size is 25, "+size+" is too large, setting grid size to 25");
-            } else if (size < 4) {
-                this.size = 1 + 4;
-                config.sb().append("Min Grid size is 4, setting grid size to 4");
-
-
-            } else {
-                this.size = 1 + size;
-                config.sb().append("Grid size is "+this.size);
-            }
-                gridArray = new Cell[this.size][this.size];
-
-            config.MO().send();
-
-
+        this.size = size;
+        gridArray = new Cell[this.size][this.size];
     }
 
     //Tjek array size, if borders are to be displayed and ignored
     @Override
     public Grids createGrid() {
-        setGridSize(config.getGridsize());
+        gridArray = new Cell[this.size][this.size];
+
+        //setGridSize(config.getGridsize());
+
         if (this.size <1) {
             config.sb().append("Size is 0, Grid not created");
             config.MO().send();

@@ -55,20 +55,20 @@ abstract class SuperShip implements Ship {
         //Checks if startcell is on grid and unoccupied, is ready adds startcell to "position" arraylist
         if (!cc.isCellAlreadyOccupied(player.getOwnGrid(), Startcell)) {
 
-            for (int i = 0; i < cells.length-1; i++) {
+            for (int i = 0; i < cells.length; i++) {
 
-                for (int j = 0; j < cells[i].length - 1; j++) {
+                for (int j = 0; j < cells[i].length; j++) {
                     Cell temp = cells[i][j];
 
                     if (Startcell.equalsIgnoreCase(temp.getLocation())) {
                         position.add(temp);
                         updateCellWithShip(false);
                     }
-                }
+               }
             }
 
             if (horizontal) {
-                addHorizontal(cc, player.getOwnGrid().getCellsonGrid(), player);
+                addHorizontal(cc, cells, player);
 
             }
             if (!horizontal) {
@@ -78,6 +78,9 @@ abstract class SuperShip implements Ship {
                 printPosition();
             }
             player.getOwnGrid().drawOwnGrid(player);
+        }
+        else {
+            player.getOut().send(this.getType()+" has not been placed");
         }
         System.out.println();
     }
@@ -91,12 +94,13 @@ abstract class SuperShip implements Ship {
 
         for (int i = 0; i < count; i++) {
 
-            if ((c+1+i) < cells[r].length && !cc.isCellAlreadyOccupied(player.getOwnGrid(), cells[r][c+1+i].getLocation() )) {
+            if ((c+1+i) < cells[c].length && !cc.isCellAlreadyOccupied(player.getOwnGrid(), cells[r][c+1+i].getLocation() )) {
                 position.add(cells[r][c + 1 + i]);
                 updateCellWithShip(false);
             }
             else {
-                config.MO().send(this.getType()+" has not been placed.");
+
+                config.MO().send("The cell after "+position.getLast().getLocation()+" is outside the Grid.\n"+ this.getType()+" has not been placed.\n");
                 updateCellWithShip(true);
                 break;
             }
@@ -115,7 +119,8 @@ abstract class SuperShip implements Ship {
                 position.add(cells[r + 1 + i][c]);
                 updateCellWithShip(false);
             } else {
-                config.MO().send(this.getType() + " has not been placed.");
+
+                config.MO().send("The cell after "+position.getLast().getLocation()+" is outside the Grid.\n"+ this.getType()+" has not been placed.\n");
                 updateCellWithShip(true);
                 break;
             }

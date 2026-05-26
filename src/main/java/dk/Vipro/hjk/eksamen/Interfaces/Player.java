@@ -14,4 +14,6 @@ public interface Player {
     ArrayList<Ship> getMyShips();
     ArrayList<Ship> getMyUnplacedShips();
     ArrayList<Ship> getMyFloatingShip();
+    Output getOut();
+    Input getIn();
 }

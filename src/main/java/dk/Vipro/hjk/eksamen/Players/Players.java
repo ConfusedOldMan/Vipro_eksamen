@@ -7,14 +7,14 @@ import dk.Vipro.hjk.eksamen.Startup.Config;
 import java.util.ArrayList;
 
 
-public class HumanPlayer implements Player {
+public class Players implements Player {
     private Config config;
     private Grids ownGrid;
     ArrayList<Ship> myships = new ArrayList<>();
-    Input hin;
-    Output hout;
+    Input pin;
+    Output pout;
     String name;
-    public HumanPlayer(Config config) {
+    public Players(Config config) {
         this.config = config;
         ownGrid = new Grids(config);
     }
@@ -27,7 +27,6 @@ public class HumanPlayer implements Player {
 
     @Override
     public Player Getplayer() {
-
     return this;
     }
 
@@ -42,16 +41,14 @@ public class HumanPlayer implements Player {
     @Override
     public void setPlayerships() {
         myships = config.shipfactory.create();
-
-
-
     }
 
     @Override
     public void setPlayerInterface(Input in, Output out) {
-       hin = in;
-       hout = out;
-
+       pin = in;
+       pout = out;
+       pin.setPlayer(this);
+       pout.setPlayer(this);
 
     }
 
@@ -95,5 +92,14 @@ public class HumanPlayer implements Player {
                 floatingShips.add(myships.get(i));
         }
         return floatingShips;
+    }
+    @Override
+    public Output getOut() {
+        return pout;
+    }
+
+    @Override
+    public Input getIn(){
+        return pin;
     }
 }

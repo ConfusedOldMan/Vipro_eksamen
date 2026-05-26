@@ -12,7 +12,7 @@ public class ComPlaceShip extends Node implements Command {
     String name = "Place Ship";
     String shortut = "PS";
     boolean horizontal = false;
-
+    Player player;
     public ComPlaceShip(Config config) {
         this.config = config;
     }
@@ -20,18 +20,20 @@ public class ComPlaceShip extends Node implements Command {
     @Override
     public void execute() {
         config.game().listPlayers();
-        Player player = config.game().getPlayer(config.MI().getInteger("Which Player wants to place ship?\n(Input player number)"));
-       if (player != null) {
+        this.player = config.game().getPlayer(config.MI().getInteger("Which Player wants to place ship?\n(Input player number)"));
+
+        if (player != null) {
            ArrayList<Ship> unplaced = player.getMyUnplacedShips();
            if (!unplaced.isEmpty()) {
                ListUnplacedShips(unplaced);
                Ship ship = getShip(unplaced);
                getDirection();
                setDirection();
-               String startCell = config.MI().getInput("StartCell");
+               //String startCell = config.MI().getInput("StartCell");
+               String startCell = player.getIn().getInput("StartCell");
                if (startCell.isEmpty()) {
                    config.MO().send("No input\n");
-               } else if (ship != null && player != null && !startCell.isEmpty()) {
+               } else if (ship != null && player != null && !startCell.isEmpty() && config.cc().isCellOnGrid(player.getOwnGrid(),  startCell)) {
                    player.getOwnGrid().drawOwnGrid(player);
                    ship.setPos(player, startCell, horizontal);
                }
@@ -57,7 +59,7 @@ public class ComPlaceShip extends Node implements Command {
                 config.sb().append(unplaced.get(i).getType());
                 config.sb().append("\n");
         }
-        config.MO().send();
+        player.getOut().send();
     }
     private Ship getShip(ArrayList <Ship> unplaced) {
         String str;
@@ -65,7 +67,7 @@ public class ComPlaceShip extends Node implements Command {
         boolean stop= false;
         while(stop == false) {
 
-            str = config.MI().getInput("Shiptype to place");
+            str = player.getIn().getInput("Shiptype to place");
             if (str.equals("exit")) {
                 stop = true;
 
@@ -80,21 +82,23 @@ public class ComPlaceShip extends Node implements Command {
         }
         return ship;
     }
-    private void setDirection(){
-        String direction = config.MI().getInput("Direction for ship-placement, (h)orizontal or (v)ertical?");
-        if (direction.equals("h")) {
-            config.MO().send("Direction set to horizontal");
-            horizontal = true;
-        }
-        else if (direction.equals("v")) {
-            config.MO().send("Direction set to vertical");
-            horizontal = false;
-        }
-        else {
-            config.MO().send("Invalid direction input)");
+    private void setDirection() {
+        boolean stop = false;
+        while (stop == false) {
+            String direction = player.getIn().getInput("Direction for ship-placement, (h)orizontal or (v)ertical?");
+            if (direction.equals("h")) {
+                player.getOut().send("Direction set to horizontal");
+                horizontal = true;
+                stop = true;
+            } else if (direction.equals("v")) {
+                player.getOut().send("Direction set to vertical");
+                horizontal = false;
+                stop = true;
+            } else {
+                player.getOut().send("Invalid direction input)");
+            }
         }
     }
-
     private boolean getDirection(){
 
         return horizontal;

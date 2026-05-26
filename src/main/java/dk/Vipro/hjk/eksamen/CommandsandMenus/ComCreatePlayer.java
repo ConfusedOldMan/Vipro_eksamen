@@ -1,9 +1,7 @@
 package dk.Vipro.hjk.eksamen.CommandsandMenus;
 
 import dk.Vipro.hjk.eksamen.Interfaces.Command;
-import dk.Vipro.hjk.eksamen.Players.HumanInput;
-import dk.Vipro.hjk.eksamen.Players.HumanOutput;
-import dk.Vipro.hjk.eksamen.Players.HumanPlayer;
+import dk.Vipro.hjk.eksamen.Players.*;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
 
@@ -25,7 +23,7 @@ public class ComCreatePlayer extends Node implements Command {
             }
 
             else if (type.equalsIgnoreCase("Computer")) {
-                IO.println("Creating Computer - Placeholder");
+                createComputerPlayer();
 
             } else if (type.equalsIgnoreCase("exit")) {
 
@@ -64,14 +62,27 @@ public class ComCreatePlayer extends Node implements Command {
     }
 
     private void createHumanPlayer() {
-        HumanPlayer humanPlayer = new HumanPlayer(this.config);
-        humanPlayer.setName(config.MI().getInput("Input player name"));
-        humanPlayer.setPlayerships();
-        humanPlayer.setPlayerGrid();
-        humanPlayer.setPlayerInterface(new HumanInput(this.config), new HumanOutput(this.config));
-        config.sb().append("Player " + humanPlayer.getName() + " Created");
+        Players player = new Players(this.config);
+        player.setPlayerships();
+        player.setPlayerGrid();
+//        player.setPlayerInterface(new HumanInput(this.config), new HumanOutput(this.config));
+        player.setPlayerInterface(config.MI(), config.MO());
+        player.setName(player.getIn().getInput("Input player name"));
+        config.sb().append("Player " + player.getName() + " Created");
         config.MO().send();
-        humanPlayer.getOwnGrid().drawOwnGrid(humanPlayer);
-        config.game().addPlayer(humanPlayer);
+        //player.getOwnGrid().drawOwnGrid(player);
+        config.game().addPlayer(player);
+    }
+
+    private void createComputerPlayer() {
+        Players player = new Players(this.config);
+        player.setPlayerships();
+        player.setPlayerGrid();
+        player.setPlayerInterface(new ComputerInput(this.config), new ComputerOutput(this.config));
+        player.setName(player.getIn().getInput("Input player name"));
+        config.sb().append("Player " + player.getName() + " Created");
+        config.MO().send();
+        //player.getOwnGrid().drawOwnGrid(player);
+        config.game().addPlayer(player);
     }
 }

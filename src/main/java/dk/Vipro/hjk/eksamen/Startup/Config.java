@@ -114,6 +114,10 @@ public class Config {
         MO().send();
         return size;
     }
+    public void setMI(Input newMI) {
+        this.MI = newMI;
+    }
+
 }
 
 /*

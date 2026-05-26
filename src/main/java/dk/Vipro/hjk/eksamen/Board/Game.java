@@ -2,19 +2,24 @@ package dk.Vipro.hjk.eksamen.Board;
 
 import dk.Vipro.hjk.eksamen.Interfaces.*;
 
+import dk.Vipro.hjk.eksamen.Players.HumanInput;
+import dk.Vipro.hjk.eksamen.Players.ScriptInput;
 import dk.Vipro.hjk.eksamen.Startup.Config;
+
+import static java.lang.StrictMath.*;
 
 public class Game implements Gameloop {
     public Player[] playerlist = new Player[2];
-    int turn = 1;
+    double turn = 1;
     Config config;
     boolean gamestarted = false;
-    private int currentplayer;
+    private int currentplayer = 0;
 
     public Game(Config config) {
         this.config = config;
     }
-
+//TODO something is not working with turn switching - switches turn even if selecting already shot cell
+// End game doesnt work either
     //Primary method for a player turn. Takes a cell input from command menu. Checks if cell is on grid, previously shot at
     //and if it has a ship. Calls setStatus on cell and ShipTakesDamage if a hit, otherwise calls setStatus on cell.
     @Override
@@ -37,17 +42,18 @@ public class Game implements Gameloop {
                     config.MO().send("Takes shot at "+cell.toUpperCase() + "... It was a miss.");
                     hit.setStatus('0');
                 }
-
+                this.turn = this.turn + 0.5;
 
             }
         }
         if (!doesOpponentHaveFloatingShips(getOtherPlayer())) {
-            this.turn++;
+            //this.turn++;
             this.currentplayer = (currentplayer + 1) % playerlist.length;
         }
         else {
+            config.setMI(new HumanInput(this.config));
             config.sb().append(getOtherPlayer().getName()+" has no floating ships left! All has been sunk by "+getCurrentPlayer().getName()+"!\n\n");
-            config.sb().append("The battle was over in "+this.turn+" turns\n\n"+"\u001B[35m"+"Congratulations ");
+            config.sb().append("The battle was over in "+getTurnNum()+" turns\n\n"+"\u001B[35m"+"Congratulations ");
             config.sb().append(getCurrentPlayer().getName()+" on your victory!"+"\u001B[0m");
             config.MO().send();
         }
@@ -104,11 +110,12 @@ public class Game implements Gameloop {
 
             while (gamestarted) {
                 config.current().listCommands();
-                config.sb().append("\n This is turn "+this.turn+"\n"+playerlist[currentplayer].getName() + ", take your shot!");
+                config.sb().append("\nThis is turn "+getTurnNum()+"\n"+playerlist[currentplayer].getName() + ", take your shot!");
                 //listFloatingships();
                 config.sb().append(" (Type cell to shoot)\n");
 
                 config.MO().send();
+                config.setMI(getCurrentPlayer().getIn());
                 config.current().getCommand();
 
 
@@ -133,6 +140,9 @@ public class Game implements Gameloop {
             for (int i = 0; i < playerlist.length; i++) {
                 if (playerlist[i].getMyUnplacedShips().isEmpty()) {
                     ready = true;
+                }
+                if (playerlist[i].getIn() instanceof ScriptInput) {
+                    playerlist[i].setPlayerInterface(config.MI(), config.MO());
                 }
             }
         }
@@ -183,6 +193,11 @@ public class Game implements Gameloop {
         else return playerlist[0];
     }
 
+    @Override
+    public Player setCurrentPlayer(int player) {
+        return null;
+    }
+
     //Takes cell input and finds the ship, that is occupying that cell, increase ship dmg by 1.
     @Override
     public void shipTakesDamage(Cell cell) {
@@ -211,4 +226,8 @@ public class Game implements Gameloop {
 
     }
 
+    private int  getTurnNum() {
+        int turn = (int)this.turn;
+        return turn;
+    }
 }

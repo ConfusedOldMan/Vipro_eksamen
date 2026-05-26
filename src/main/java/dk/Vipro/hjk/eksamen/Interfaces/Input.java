@@ -9,5 +9,6 @@ public interface Input {
     String getStatus();
     void setConfig(Config c);
     void setInput(String input);
+    void setPlayer(Player p);
 
 }

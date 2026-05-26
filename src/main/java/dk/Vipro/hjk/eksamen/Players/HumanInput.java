@@ -2,6 +2,7 @@ package dk.Vipro.hjk.eksamen.Players;
 
 import dk.Vipro.hjk.eksamen.Interfaces.Input;
 import dk.Vipro.hjk.eksamen.Interfaces.Output;
+import dk.Vipro.hjk.eksamen.Interfaces.Player;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
 import java.util.Scanner;
@@ -9,6 +10,7 @@ import java.util.Scanner;
 public class HumanInput implements Input {
     private Config config;
     public final String status = "HumanInput is ready";
+    Player player;
     Output hout; // = new HumanOutput(config);
     //Output hout
     public HumanInput(Config config) {
@@ -23,8 +25,6 @@ public class HumanInput implements Input {
     public String getInput(String prompt) {
         hout.send(prompt);
         String input = getInput();
-//        String scanner = new Scanner(System.in).nextLine();
-//        String input = scanner.toString();
         return input;
     }
 
@@ -68,5 +68,10 @@ public class HumanInput implements Input {
     @Override
     public void setInput(String input) {
 
+    }
+
+    @Override
+    public void setPlayer(Player p) {
+       this.player = p;
     }
 }

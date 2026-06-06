@@ -25,13 +25,9 @@ public class CellChecker implements CellCheck {
         CellConversion(cell);
         if (this.row < cellsOnGrid.length && this.col < cellsOnGrid[0].length && this.row > 0 && this.col > 0)   {
             result = true;
-            //IO.println("from 'isCellOnGrid' is cell on grid " + this.row +", "+ this.col+" "+result);
-            //IO.println(cell.toUpperCase()+" is on the Grid");
 
         }
         else {
-            //IO.println("from 'isCellOnGrid' is cell on grid " + this.row +", "+ this.col+" "+result);
-            //IO.println(cell.toUpperCase()+" is not on the Grid");
             config.MO().send(cell.toUpperCase() + " is not on the Grid");
 
         }
@@ -117,8 +113,6 @@ public class CellChecker implements CellCheck {
             //String str = String.valueOf(cell.charAt(1))+String.valueOf(cell.charAt(2));
             this.row = Integer.parseInt(cell.valueOf(cell.charAt(1))+cell.valueOf(cell.charAt(2)));
 
-            //IO.println("From 'CellConversion'"+"String"+"This row"+this.row+" this col "+this.col);
-            return;
         }
     }
 

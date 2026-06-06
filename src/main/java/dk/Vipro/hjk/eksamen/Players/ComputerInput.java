@@ -84,31 +84,14 @@ public class ComputerInput implements Input {
     Random rand = new Random();
     String cell = "";
         while (cell.equalsIgnoreCase("")) {
-            int r = rand.nextInt(config.getGridsize()-1);
-            int c = rand.nextInt(config.getGridsize()-1);
+            int r = rand.nextInt(config.getGridsize());
+            int c = rand.nextInt(config.getGridsize());
 
             if (config.game().getGameState()) {// is game started, then check if cell is already shot, else return random cell
                 cell = shootCell(r, c);
-//                if (config.cc().isCellAlreadyShot(config.game().getOtherPlayer().getOwnGrid(), config.game().getOtherPlayer().getOwnGrid().getCellsonGrid()[r][c].getLocation())) {
-//                    gotcell = false;
-//                }
-//                else {
-//                    System.out.println("cell chosen: "+config.game().getOtherPlayer().getOwnGrid().getCellsonGrid()[r][c].getLocation());
-//                    gotcell = true;
-//                    cell = config.game().getOtherPlayer().getOwnGrid().getCellsonGrid()[r][c].getLocation();
-//                }
-//
             }
             else {
-//                if (config.cc().isCellAlreadyOccupied(player.getOwnGrid(), player.getOwnGrid().getCellsonGrid()[r][c].getLocation())){
-//                    gotcell = false;
-//                }
-//                else {
-//                    gotcell = true;
-//                    System.out.println("cell chosen: "+player.getOwnGrid().getCellsonGrid()[r][c].getLocation());
-//                    cell =  player.getOwnGrid().getCellsonGrid()[r][c].getLocation();
-//                       }
-                    cell = placeShipCell(r, c);
+                cell = placeShipCell(r, c);
             }
         }
         return cell;
@@ -139,6 +122,8 @@ public class ComputerInput implements Input {
                 return "Ultron";
             case 3:
                 return "Agent Smith";
+            case 4:
+                return "C64";
             default:
                 return "C64";
         }

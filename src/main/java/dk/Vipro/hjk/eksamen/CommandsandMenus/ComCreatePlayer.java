@@ -65,7 +65,6 @@ public class ComCreatePlayer extends Node implements Command {
         Players player = new Players(this.config);
         player.setPlayerships();
         player.setPlayerGrid();
-//        player.setPlayerInterface(new HumanInput(this.config), new HumanOutput(this.config));
         player.setPlayerInterface(config.MI(), config.MO());
         player.setName(player.getIn().getInput("Input player name"));
         config.sb().append("Player " + player.getName() + " Created");

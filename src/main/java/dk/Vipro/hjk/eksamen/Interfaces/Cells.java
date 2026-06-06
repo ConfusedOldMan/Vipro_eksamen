@@ -9,12 +9,10 @@ public interface Cells {
     int getr();
     int getc();
     void setConfig(Config c);
-// grid kan formentlig laves nemmest med 2-D array første række og kolonner er border - så array skal være større.
+
 
 
 }
 
 
-//OOOOOØOOOOOO
-//OOOOO*Ø.ØØØO
-//OOOOOXO#OOØ
+

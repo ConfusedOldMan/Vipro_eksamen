@@ -6,7 +6,7 @@ import dk.Vipro.hjk.eksamen.Players.HumanInput;
 import dk.Vipro.hjk.eksamen.Players.ScriptInput;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
-import static java.lang.StrictMath.*;
+
 
 public class Game implements Gameloop {
     public Player[] playerlist = new Player[2];
@@ -18,8 +18,7 @@ public class Game implements Gameloop {
     public Game(Config config) {
         this.config = config;
     }
-//TODO something is not working with turn switching - switches turn even if selecting already shot cell
-// End game doesnt work either
+
     //Primary method for a player turn. Takes a cell input from command menu. Checks if cell is on grid, previously shot at
     //and if it has a ship. Calls setStatus on cell and ShipTakesDamage if a hit, otherwise calls setStatus on cell.
     @Override
@@ -47,7 +46,6 @@ public class Game implements Gameloop {
             }
         }
         if (!doesOpponentHaveFloatingShips(getOtherPlayer())) {
-            //this.turn++;
             this.currentplayer = (currentplayer + 1) % playerlist.length;
         }
         else {
@@ -118,10 +116,6 @@ public class Game implements Gameloop {
                 config.setMI(getCurrentPlayer().getIn());
                 config.current().getCommand();
 
-
-                //TODO check ship has run out of unshot cells. Loop over ships and loop each ships cells? How to remember ships is sunk? Getfloating() ships? - ok
-                //TODO If null then game over?
-                //TODO also get turn counter and switchturns  - ok
 
             }
         }

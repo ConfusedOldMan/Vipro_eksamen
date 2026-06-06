@@ -11,7 +11,5 @@ public interface Menus
     String getName();
 
 
-//shoot, create player, create grid, set grid size, quit game, place ship, rotate ship - arraylist?
-    //menu class for hver menu - evt goto menu command? eller composite pattern? (hvis god tid)
 
 }

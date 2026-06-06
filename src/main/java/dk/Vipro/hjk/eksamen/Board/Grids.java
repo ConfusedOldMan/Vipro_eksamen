@@ -23,14 +23,13 @@ public class Grids implements Grid {
     }
 
 
-    //TODO Sæt tab mellem grid og skibe på samme linje?
+
 
     @Override
     public Grids drawOwnGrid(Player player) {
         config.sb().append("Own Grid: ");
         drawGrid(gridArray, true);
         config.sb().append('\n');
-//        config.sb().append("End of Draw own grid loop");
         config.MO().send();
         return this;
     }
@@ -44,8 +43,6 @@ public class Grids implements Grid {
             config.game().listFloatingships();
             config.sb().append("\n");
         }
-
-//        config.sb().append("End of Draw opponent grid loop");
         config.MO().send();
         return this;
     }

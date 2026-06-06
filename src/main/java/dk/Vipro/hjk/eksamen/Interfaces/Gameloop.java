@@ -2,6 +2,7 @@ package dk.Vipro.hjk.eksamen.Interfaces;
 
 import dk.Vipro.hjk.eksamen.Board.Cell;
 
+//Interface for the gameloop. Har various methods dealing with the gameloop, firing at opponent, checking ship status, checking player status
 public interface Gameloop {
     Boolean fireShot(String cell);
     boolean checkPlayers();

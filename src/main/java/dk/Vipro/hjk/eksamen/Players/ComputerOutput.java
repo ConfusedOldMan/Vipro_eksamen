@@ -31,7 +31,6 @@ public class ComputerOutput implements Output {
     @Override
     public void send() {
         send(config.sb().toString());
-        //sb.delete(0,sb.length());
 
     }
 

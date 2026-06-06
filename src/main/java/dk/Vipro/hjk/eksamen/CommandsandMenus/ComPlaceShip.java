@@ -17,6 +17,9 @@ public class ComPlaceShip extends Node implements Command {
         this.config = config;
     }
 
+
+    //place ship command, select player, lists unplaced ships, get ship, get direct, get startcell
+    // Checks if ship can fit on grid.
     @Override
     public void execute() {
         config.game().listPlayers();

@@ -2,6 +2,7 @@ package dk.Vipro.hjk.eksamen.Interfaces;
 
 
 import dk.Vipro.hjk.eksamen.Startup.Config;
+//Checks if cells are valid for various situations(on grid, already occupied, already shot)
 
 public interface CellCheck {
    boolean isCellOnGrid(Grid grid, String cell);

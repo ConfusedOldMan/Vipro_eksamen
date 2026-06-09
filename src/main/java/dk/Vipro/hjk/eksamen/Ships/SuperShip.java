@@ -182,6 +182,21 @@ abstract class SuperShip implements Ship {
         }
 
     }
+
+
+    @Override
+    public void setType(String type){
+        this.type = type;
+    }
+
+    @Override
+    public String getType() {
+        return this.type;
+    }
+
+
+}
+
 //TODO Can this work, using switch on superclass, instead of naming on the subclass. this.getclass?
 
 //    @Override
@@ -197,29 +212,3 @@ abstract class SuperShip implements Ship {
 //
 //        }
 //    }
-
-    @Override
-    public void setType(String type){
-        this.type = type;
-    }
-
-    @Override
-    public String getType() {
-        return this.type;
-    }
-// Former methods, can be deleted at some point
-//    //Translates cellname to a "row" in cell[][] array
-//    private int convertStringCellToRowPos(String cell) {
-//        int temp = cell.charAt(1) - 48;
-//        //System.out.println("convertStringCellToRowPos"+temp);
-//        return cell.charAt(1) - 48;
-//    }
-//    //Translates cellname to a "collum" in cell[][] array
-//    private int convertStringCellToColPos(String cell) {
-//        int temp =cell.toUpperCase().charAt(0)-64;
-//        //System.out.println("convertStringCellToColPos"+temp);
-//        return cell.toUpperCase().charAt(0)-64;
-//    }
-
-}
-

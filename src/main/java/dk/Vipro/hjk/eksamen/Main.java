@@ -10,12 +10,8 @@ import dk.Vipro.hjk.eksamen.Startup.Config;
 public class Main {
     static void main() {
      Config root = new Config();
-     useScript(root);
+//     useScript(root);
 
-
-//TODO Move standard methods to node abstract class,
-// Update commands, delete player, begin game, draw own grid (if needed)?, rotate ship
-// New menu in "gamemode" with take turns, draw grid and exit.
 
      //root.MI = temp;
 

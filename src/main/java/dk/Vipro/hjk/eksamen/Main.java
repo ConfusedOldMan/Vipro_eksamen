@@ -10,7 +10,7 @@ import dk.Vipro.hjk.eksamen.Startup.Config;
 public class Main {
     static void main() {
      Config root = new Config();
-//     useScript(root);
+     useScript(root);
 
 
      //root.MI = temp;

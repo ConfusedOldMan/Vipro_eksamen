@@ -1,10 +1,22 @@
 package dk.Vipro.hjk.eksamen.Players;
 
 import dk.Vipro.hjk.eksamen.Interfaces.Input;
+import dk.Vipro.hjk.eksamen.Interfaces.Output;
 import dk.Vipro.hjk.eksamen.Interfaces.Player;
 import dk.Vipro.hjk.eksamen.Startup.Config;
 
 public class NetworkInput implements Input {
+    private Config config;
+    public final String status = "NetworkInput is ready";
+    Player player;
+    Output nout;
+
+    public NetworkInput(Config config) {
+        this.config = config;
+        nout = new NetworkOutput(this.config);
+    }
+
+
     @Override
     public String getInput(String promt) {
         return "";

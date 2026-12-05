@@ -10,7 +10,7 @@ import dk.Vipro.hjk.eksamen.Startup.Config;
 public class Main {
     static void main() {
      Config root = new Config();
-     useScript(root);
+     //useScript(root);
 
 
      //root.MI = temp;
@@ -22,11 +22,12 @@ public class Main {
 
      }
     }
-        public static void useScript(Config root) {
+
+    public static void useScript(Config root) {
             //startsteps, for test
             Input script = new ScriptInput(root);
             Input temp = root.MI();
-            root.MI = script;
+            root.setMI(script);// = script;
             root.MO().send(root.current().listCommands());
 
 
@@ -90,39 +91,6 @@ public class Main {
 //            script.setInput("bg");
 
         }
-////
-//
-//       Cell[][] test;
-//       test = net.returnTest();
-//       test[1][1].setStatus('*');
-//       test[2][2].setStatus((char)216);
-//       test[3][3].setStatus((char)49);
-////      MI.getInput("Type Command or shortcut\nReady.");
-//      MI.getInput("Press Enter to continue");
-////       net.drawOwnGrid(p);
-//       IO.println("-----------------");
-////       net.drawOpponentGrid(p);
-
-//       IO.println("colum 1 status "+test[1][0].getStatus());
-//       CellCheck check = new CellChecker();
-//       check.isCellOnGrid(net, "a1");
-//       check.isCellOnGrid(net, "a0");
-//       check.isCellOnGrid(net, "k1");
-//       check.isCellOnGrid(net, "a11");
-//       check.isCellAlreadyOccupied(net, "a1");
-//       check.isCellAlreadyOccupied(net, "b2");
-//       check.isCellAlreadyShot(net, "a1");
-//       check.isCellAlreadyShot(net, "b2");
-//       check.isCellAlreadyShot(net, "c3");
-//
-//       Carrier c = new Carrier();
-//       MO.send(c.getType());
-
-
-        //Ship s1 = shipfactory.create();
-
-        //player variabler herude til at sende til game?
-        //Game med p1 og p2 input måske med get player metode fra startup?
 
 }
 

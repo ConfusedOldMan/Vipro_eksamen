@@ -13,7 +13,7 @@ import dk.Vipro.hjk.eksamen.Ships.ShipFactory;
 public class Config {
 
     public ShipFactory shipfactory;
-    public Input MI; //Public for testing purposes
+    private Input MI; //Public for testing purposes
     private Output MO;
     private StringBuilder sb = new StringBuilder();
     private NodeFactory nodefactory;

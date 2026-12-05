@@ -33,10 +33,15 @@ public class ComPlaceShip extends Node implements Command {
                getDirection();
                setDirection();
                //String startCell = config.MI().getInput("StartCell");
-               String startCell = player.getIn().getInput("StartCell");
+               String startCell = player.getIn().getInput("StartCell - example 'a1'");
                if (startCell.isEmpty()) {
                    config.MO().send("No input\n");
-               } else if (ship != null && player != null && !startCell.isEmpty() && config.cc().isCellOnGrid(player.getOwnGrid(),  startCell)) {
+               }
+               else if (!startCell.matches("\\D{1}\\d{1,2}")) {
+                   config.MO().send("Cell input must be in format a1");
+
+               }
+               else if (ship != null && player != null && !startCell.isEmpty() && config.cc().isCellOnGrid(player.getOwnGrid(),  startCell)) {
                    player.getOwnGrid().drawOwnGrid(player);
                    ship.setPos(player, startCell, horizontal);
                }

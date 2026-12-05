@@ -28,8 +28,9 @@ public class Config {
 
 //Sets up "global methods" that can be called from every other class, since config is passed into every constructor
     public Config() {
-        MI = new HumanInput(this);
         MO = new HumanOutput(this);
+        MI = new HumanInput(this);
+
         //MO = new ReverseOut();
         Startup start = new Startup(this);
 

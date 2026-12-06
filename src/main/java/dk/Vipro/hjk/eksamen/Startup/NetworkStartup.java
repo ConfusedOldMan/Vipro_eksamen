@@ -25,9 +25,8 @@ public class NetworkStartup {
         try {
             ks = KeyStore.getInstance("PKCS12");
 
-            FileInputStream temp = new FileInputStream("C:\\Users\\Cowsc\\Desktop\\Cloud\\Shared files\\server.jks");
-            fis = temp;
-
+            //FileInputStream fis = new FileInputStream("C:\\Users\\Cowsc\\Desktop\\Cloud\\Shared files\\server.jks");
+            FileInputStream fis = new FileInputStream("server.jks");
             ks.load(fis, "123456".toCharArray());
             System.out.println("Keystore loaded");
 

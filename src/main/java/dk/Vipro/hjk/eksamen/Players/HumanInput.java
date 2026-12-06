@@ -15,8 +15,9 @@ public class HumanInput implements Input {
     //Output hout
     public HumanInput(Config config) {
         this.config = config;
-        hout = new HumanOutput(this.config);
-    }   // hout = new ReverseOut(this.config);
+        hout = config.MO();
+
+    }
 
 
 

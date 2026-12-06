@@ -8,6 +8,8 @@ import dk.Vipro.hjk.eksamen.CommandsandMenus.Menu;
 import dk.Vipro.hjk.eksamen.Interfaces.*;
 import dk.Vipro.hjk.eksamen.Players.HumanInput;
 import dk.Vipro.hjk.eksamen.Players.HumanOutput;
+import dk.Vipro.hjk.eksamen.Players.NetworkInput;
+import dk.Vipro.hjk.eksamen.Players.NetworkOutput;
 import dk.Vipro.hjk.eksamen.Ships.ShipFactory;
 
 public class Config {
@@ -25,11 +27,17 @@ public class Config {
     private Gameloop game;
     private CellChecker cc;
     private final int gridsize;
+    private NetworkStartup netStart;
 
 //Sets up "global methods" that can be called from every other class, since config is passed into every constructor
     public Config() {
-        MO = new HumanOutput(this);
-        MI = new HumanInput(this);
+        netStart = new NetworkStartup(this);
+        netStart.serverListen();
+        MO = new NetworkOutput(this);
+        MI = new NetworkInput(this);
+        //MO = new HumanOutput(this);
+        //MI = new HumanInput(this);
+
 
         //MO = new ReverseOut();
         Startup start = new Startup(this);
@@ -68,6 +76,8 @@ public class Config {
     public Input MI() {
         return MI;
     }
+
+    public NetworkStartup NS() {return netStart;}
 
     public Menu mm() {
         return mm;

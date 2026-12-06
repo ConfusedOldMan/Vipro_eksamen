@@ -64,11 +64,11 @@ public class Game implements Gameloop {
     public boolean checkPlayers() {//Checks if the array of 2 players is full
         boolean space;
         if (playerlist[0] == null) {
-            config.sb().append("Creating player 1");
+            config.sb().append("Need to create 2 more players");
             space = true;
         }
         else if (playerlist[1] == null) {
-            config.sb().append("Creating player 2");
+            config.sb().append("Need to create 1 more player");
             space = true;
         }
         else {

@@ -48,13 +48,13 @@ public class ComCreatePlayer extends Node implements Command {
         String type = null;
         while (type == null) {
 
-            String temp = config.MI().getInput("Human or Computer ?\n(Exit to go back)");
-            if (temp.equalsIgnoreCase("Human")) {
-                type = temp;
-            } else if (temp.equalsIgnoreCase("Computer")) {
-                type = temp;
+            String temp = config.MI().getInput("(H)uman or (C)omputer ?\n(Exit to go back)");
+            if (temp.equalsIgnoreCase("Human")||temp.equalsIgnoreCase("H")) {
+                type = "Human";
+            } else if (temp.equalsIgnoreCase("Computer")||temp.equalsIgnoreCase("C")) {
+                type = "computer";
             } else if (temp.equalsIgnoreCase("exit")) {
-                type = temp;
+                type = "exit";
             }
 
         }

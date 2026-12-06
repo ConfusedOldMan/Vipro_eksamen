@@ -7,7 +7,7 @@ import dk.Vipro.hjk.eksamen.Startup.Config;
 public class ComExit extends Node implements Command {
     private Config config;
     String name = "Exit Game";
-    String shortut = "Exit";
+    String shortcut = "Exit";
 
     public ComExit(Config config) {
         this.config = config;
@@ -27,7 +27,7 @@ public class ComExit extends Node implements Command {
 
     @Override
     public String getShortcut() {
-        return this.shortut;
+        return this.shortcut;
     }
 
 
